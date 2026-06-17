@@ -1,0 +1,4 @@
+registry=https://libraries.cgr.dev/javascript/
+
+# Run `chainctl auth configure-npm` to create a real project-level .npmrc
+# with credentials for local development. Do not commit that generated file.

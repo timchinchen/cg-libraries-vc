@@ -8,9 +8,9 @@ Dockerfile or container image configuration.
 ## What this shows
 
 - `package.json` declares a normal npm dependency: `express`.
-- `.npmrc` points npm at the Chainguard Libraries JavaScript registry.
-- The Chainguard Libraries token is read from `CHAINGUARD_LIBRARIES_JS_TOKEN`
-  and is not committed to the repository.
+- `.npmrc.example` points npm at the Chainguard Libraries JavaScript registry.
+- A real `.npmrc` is generated locally by `chainctl auth configure-npm` and is
+  ignored by git so credentials are not committed.
 
 Chainguard Libraries mirror standard package names and APIs, so the application
 code imports Express exactly as it would when using the public npm registry.
@@ -20,14 +20,33 @@ code imports Express exactly as it would when using the public npm registry.
 - Node.js 20 or newer.
 - `chainctl` authenticated to an account with access to Chainguard Libraries.
 
-Generate a JavaScript Libraries token:
+Create a project-level `.npmrc` with session-backed credentials:
 
 ```sh
-export CHAINGUARD_LIBRARIES_JS_TOKEN="$(chainctl libraries token javascript)"
+chainctl auth login
+chainctl auth configure-npm
 ```
 
-Alternatively, copy `.env.example` to `.env` for local reference and export the
-token into your shell before installing dependencies. Do not commit `.env`.
+For CI/CD or other non-interactive environments, create a longer-lived pull
+token-backed `.npmrc` instead:
+
+```sh
+chainctl auth configure-npm --pull-token
+```
+
+If your account belongs to more than one organization, pass the appropriate
+parent, for example:
+
+```sh
+chainctl auth configure-npm --pull-token --parent=my-org
+```
+
+These commands write credentials to `.npmrc`; that file is ignored by git.
+`.npmrc.example` is included only to show the required registry URL:
+
+```ini
+registry=https://libraries.cgr.dev/javascript/
+```
 
 ## Install and run
 
@@ -51,4 +70,4 @@ npm run check
 ```
 
 This only checks the JavaScript syntax. Running the app requires `npm install`
-with a valid Chainguard Libraries token.
+after `chainctl auth configure-npm` has created an authenticated `.npmrc`.
