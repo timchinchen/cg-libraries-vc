@@ -1,0 +1,17 @@
+{
+  "name": "cg-libraries-vc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A minimal Node.js app that resolves dependencies from Chainguard Libraries.",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/app.js && node --check src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
